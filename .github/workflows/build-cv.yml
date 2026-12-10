@@ -1,0 +1,25 @@
+name: Build CV
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  MAIN_TEX: cv.tex   # 실제 메인 tex 파일 이름으로 바꾸기
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: ${{ env.MAIN_TEX }}
+      - name: Rename PDF
+        run: cp "${MAIN_TEX%.tex}.pdf" cv.pdf
+      - name: Publish to the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest CV" --notes "Built automatically from Overleaf."
+          gh release upload latest cv.pdf --clobber
