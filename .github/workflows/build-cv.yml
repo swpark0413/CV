@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 env:
-  MAIN_TEX: cv.tex   # 실제 메인 tex 파일 이름으로 바꾸기
+  MAIN_TEX: cv_sw.tex
 jobs:
   build:
     runs-on: ubuntu-latest
