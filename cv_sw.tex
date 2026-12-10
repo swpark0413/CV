@@ -1,0 +1,207 @@
+%=========================================================================
+% Academic CV - Sewon Park
+% Self-contained (no .cls needed), compiles with pdflatex
+%=========================================================================
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}                 % body font (Bitstream Charter)
+\usepackage[scaled=0.92]{helvet}     % headings in Helvetica
+\usepackage[a4paper, margin=2.2cm, top=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{RGB}{0,51,102}  % dark navy
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.08}
+
+% ----- Section style: small caps sans title + thin rule ------------------
+\titleformat{\section}
+  {\sffamily\large\bfseries\color{accent}}
+  {}{0pt}{\MakeUppercase}[\vspace{-0.6ex}{\color{accent}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{2.2ex}{1.4ex}
+
+% ----- Entry macros ------------------------------------------------------
+% \cventry{Title}{Date}{Second line}
+\newcommand{\cventry}[3]{%
+  \textbf{#1}\hfill{\sffamily\small #2}\\
+  #3\par\vspace{1.2ex}}
+
+% \dateditem{Text}{Date}  (for lists with right-aligned dates)
+\newcommand{\dateditem}[2]{\item #1\hfill{\sffamily\small #2}}
+
+% Bibliography-style list with hanging numbers
+\newlist{publist}{enumerate}{1}
+\setlist[publist]{label={[\arabic*]}, leftmargin=2.2em, itemsep=0.8ex, topsep=0.6ex}
+\newlist{datelist}{itemize}{1}
+\setlist[datelist]{label={--}, leftmargin=1.4em, itemsep=0.2ex, topsep=0.4ex}
+
+
+% \grantentry{Title}{Program}{Role}{Period}
+\newcommand{\grantentry}[4]{%
+  {\bfseries\itshape #1}\\
+  #2\\
+  \textit{#3}\hfill{\sffamily\small #4}\par\vspace{1.2ex}}
+\newcommand{\me}{\textbf{Sewon Park}}
+
+%=========================================================================
+\begin{document}
+
+% ----- Header ------------------------------------------------------------
+\begin{center}
+  {\sffamily\Huge\bfseries\color{accent} Sewon Park}\\[1.2ex]
+  503, Department of Statistics, Sookmyung Women's University\\
+  100, Cheongpa-ro 47-gil, Yongsan-gu, Seoul, Republic of Korea, 04310\\[0.4ex]
+  \href{mailto:swpark0413@gmail.com}{swpark0413@gmail.com}
+  \enspace$\cdot$\enspace
+  \href{mailto:swpark0413@sookmyung.ac.kr}{swpark0413@sookmyung.ac.kr}
+\end{center}
+
+% ------------------------------------------------------------------------
+\section{Research Interest}
+
+My research interests lie at the intersection of Bayesian statistics and deep learning, with a particular focus on modeling tabular and time-series data. I have expertise in nonparametric Bayesian methods, synthetic data generation, time-series anomaly detection, and missing data analysis. My current research focuses on developing methods for nonparametric regression and dimension reduction.
+
+% ------------------------------------------------------------------------
+\section{Professional Experience}
+
+\cventry{Assistant Professor}{September 2025 -- Present}
+  {Department of Statistics, Sookmyung Women's University, South Korea}
+
+\cventry{Senior Engineer}{September 2021 -- August 2025}
+  {Security Algorithm Lab, Samsung SDS, South Korea}
+
+% ------------------------------------------------------------------------
+\section{Education}
+
+\cventry{Ph.D., Statistics}{March 2015 -- August 2021}
+  {Department of Statistics, Seoul National University, Seoul, South Korea
+   \begin{datelist}
+     \item Advisor: Professor Jaeyong Lee
+     \item Thesis: \textit{Bayesian Nonparametric Regression via Overcomplete Systems with B-spline Bases}
+   \end{datelist}}
+
+\cventry{Bachelor of Arts, Economics, Applied Statistics (Double Major)}{February 2015}
+  {Department of Economics, Yonsei University, Gangwon, South Korea}
+
+% ------------------------------------------------------------------------
+\section{Teaching Experience}
+
+\cventry{Instructor}{Fall 2025 -- Present}
+  {Sookmyung Women's University, South Korea
+   \begin{datelist}
+     \dateditem{Advanced Bayesian Statistics (Graduate)}{Fall 2026}
+     \dateditem{Applied Data Analysis with R}{Fall 2026}
+     \dateditem{Bayesian Statistics}{Spring 2026}
+     \dateditem{Big Data Statistical Analysis}{Spring 2026}
+     \dateditem{Categorical Data Analysis}{Fall 2025}
+     \dateditem{Advanced Applied Statistics (Graduate)}{Fall 2025}
+   \end{datelist}}
+
+\cventry{Teaching Assistant}{Spring 2015 -- Spring 2019}
+  {Seoul National University, South Korea
+   \begin{datelist}
+     \dateditem{Mathematical Statistics 1}{Spring 2016, Spring 2019}
+     \dateditem{Bayesian Statistics and Lab}{Fall 2018}
+     \dateditem{Regression Analysis and Lab}{Spring 2018}
+     \dateditem{Statistical Computing and Lab}{Fall 2016, Fall 2017}
+     \dateditem{Statistical Consulting and Practices}{Spring 2017}
+     \dateditem{Statistics Concept and Lab}{Fall 2015}
+     \dateditem{Introduction to Statistics}{Spring 2015}
+   \end{datelist}}
+
+% ------------------------------------------------------------------------
+\section{Honors \& Awards}
+
+\begin{datelist}
+  \dateditem{Winner of the 2023 T-SM Best Paper Award}{January 2024}
+  \dateditem{First Prize, Graduate Student Paper Award (Korean Statistical Society)}{Winter 2020}
+  \dateditem{Brain Korea 21 Plus Scholarship (National Research Foundation)}{Spring 2016 -- Spring 2019}
+  \dateditem{Merit-based Scholarship (Seoul National University)}{Fall 2015}
+  \dateditem{Merit-based Scholarship (Yonsei University)}{Fall 2012, Spring 2007}
+\end{datelist}
+
+% ------------------------------------------------------------------------
+
+\section{Research Grants}
+
+\grantentry{Efficient Bayesian Multivariate Regression with Missing Data}
+  {Core Research (Basic Research Type B)}
+  {Principal Investigator (PI)}
+  {September 2026 -- August 2031}
+
+% ------------------------------------------------------------------------
+\section{Projects}
+
+\begin{datelist}
+  \dateditem{Insider threat detection, Samsung SDS}{January 2024 -- August 2025}
+  \dateditem{Malware detection, Samsung SDS}{January 2023 -- December 2023}
+  \dateditem{Time-series anomaly detection, Samsung SDS}{July 2022 -- June 2023}
+  \dateditem{Synthetic data generation, Samsung SDS}{September 2021 -- June 2022}
+  \dateditem{Statistical research for semiconductor manufacturing data, Samsung Electronics, DS division}{Fall 2018 -- August 2021}
+  \dateditem{Development of the cost estimation methods for radar systems, Agency for Defense Development (ADD)}{December 2016 -- November 2017}
+\end{datelist}
+
+% ------------------------------------------------------------------------
+\section{Publications}
+
+{\small \textsuperscript{*}\,Corresponding author, \textsuperscript{\dag}\,Co-first author.}
+
+\begin{publist}
+  \item Seongmin Kim, Kwangmin Lee, \me{} and Jaeyong Lee. Eigenstructure inference for high-dimensional covariance with generalized shrinkage inverse-Wishart prior. \textit{Bayesian Analysis}, TBA.
+
+  \item Kwangmin Lee, Yeonhee Park, \me\textsuperscript{*}. (2026, July). Reflective Hamiltonian Monte Carlo: Mixing Analysis and Application to Sampling on Stiefel Manifold. In \textit{Proceedings of the 43rd International Conference on Machine Learning (ICML 2026)}.
+
+  \item Haksoo Lim, Jaehoon Lee, \me, Minjung Kim, and Noseong Park. (2025, December). TSGM: Regular and Irregular Time-series Generation using Score-based Generative Models. In \textit{2025 IEEE International Conference on Big Data (BigData)}.
+
+  \item Jinsung Jeon, Jaehyeon Park, \me, Minjung Kim, Jeongwhan Choi and Noseong Park. (2025, April). Possibility for Proactive Anomaly Detection. In \textit{Proceedings of the ICLR Workshop on ICBINB}.
+
+  \item Haksoo Lim, \me\textsuperscript{\dag}, Minjung Kim, Jaehoon Lee, Seonkyu Lim, and Noseong Park. (2023, October). MadSGM: Multivariate Anomaly Detection with Score-based Generative Models. In \textit{Proceedings of the 32nd ACM International Conference on Information and Knowledge Management} (pp.~1411--1420).
+
+  \item \me\textsuperscript{*}, Hee-Seok Oh, and Jaeyong Lee. (2023, October). L\'{e}vy Adaptive B-Spline Regression via Overcomplete Systems. \textit{Statistica Sinica}, 33(4).
+
+  \item \me\textsuperscript{*}, Kyeongwon Lee, Da-Eun Jeong, Heung-Kook Ko and Jaeyong Lee. (2023, May). Bayesian Nonparametric Classification for Incomplete Data With a High Missing Rate: an Application to Semiconductor Manufacturing Data. \textit{IEEE Transactions on Semiconductor Manufacturing}, 36(2), pp.~170--179.
+
+  \item Jayoung Kim, Chaejeong Lee, Yehjin Shin, \me, Minjung Kim, Noseong Park, and Jihoon Cho. (2022, August). SOS: Score-based oversampling for tabular data. In \textit{Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '22)}, pp.~762--772.
+
+  \item Suji Lee, Sukjin Han, \me\textsuperscript{*}, Kyeongwon Lee, and Jaeyong Lee. (2019). Korean speech recognition using deep learning (in Korean). \textit{The Korean Journal of Applied Statistics}, 32(2), pp.~213--227.
+\end{publist}
+
+% ------------------------------------------------------------------------
+\section{Papers in Preparation}
+
+\begin{publist}
+  \item Kwangmin Lee, \me\textsuperscript{*}, Seongmin Kim and Jaeyong Lee. Bayesian Analysis of Spiked Covariance Models: Correcting Eigenvalue Bias and Determining the Number of Spikes. \textit{Submitted}.
+
+  \item Jeunghun Oh, \me{} and Jaeyong Lee. Posterior Contraction of L\'{e}vy Adaptive B-spline Regression in Besov Spaces. \textit{Submitted}.
+
+  \item \me, Jaeyong Lee and Jeunghun Oh. Multivariate L\'{e}vy Adaptive B-Spline Regression. \textit{Submitted}.
+\end{publist}
+
+% ------------------------------------------------------------------------
+\section{Patents}
+
+\begin{publist}
+  \item \me, Minjung Kim, Noseong Park, Jinsung Jeon, Jeongwhan Choi, and Jaehyeon Park. Anomaly Detection System and Method. Korean Patent Application No.~10-2024-0006519, filed January 2024; Publication No.~10-2025-0111866, July 2025. Samsung SDS \& Yonsei University.
+
+  \item Haksoo Lim, Minjung Kim, \me, and Noseong Park. Anomaly Detection Method and System. Korean Patent Application No.~10-2023-0069079, filed May 2023; Publication No.~10-2024-0171332, December 2024. Samsung SDS \& Yonsei University.
+
+  \item \me, Minjung Kim, Noseong Park, and Haksoo Lim. Method and System for Generating Time-Series Data. Korean Patent Application No.~10-2022-0167510, filed December 2022; Publication No.~10-2024-0083896, June 2024. Samsung SDS \& Yonsei University.
+
+  \item Minjung Kim, \me, Noseong Park, Jayoung Kim, Chaejeong Lee, Yehjin Shin, Changjun Lee, and Jihoon Cho. Data Augmentation Method and System. Korean Patent Application No.~10-2022-0046106, filed April 2022; Publication No.~10-2023-0147293, October 2023. Samsung SDS \& Yonsei University.
+
+  \item Minjung Kim, \me, Kyuhyung Han, Changjun Lee, Jihoon Cho, and Hyojin Yoon. Data Generation Method and System. Korean Patent Application No.~10-2022-0045258, filed April 2022; Publication No.~10-2023-0146349, October 2023. Samsung SDS.
+\end{publist}
+
+% ------------------------------------------------------------------------
+\section{Technical Skills}
+
+R (Excellent), Python (Excellent), PyTorch (Excellent), C/C++ (Advanced)
+
+\end{document}
